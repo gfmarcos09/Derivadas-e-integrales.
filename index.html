@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivadas e Integrales - 1º Bachillerato</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f1f5f9;
+    color:#111827;
+}
+header{
+    background:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+nav{
+    background:#2563eb;
+    text-align:center;
+    padding:15px;
+}
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+section{
+    max-width:1100px;
+    margin:auto;
+    padding:30px;
+}
+.card{
+    background:white;
+    padding:25px;
+    margin-bottom:25px;
+    border-radius:14px;
+    box-shadow:0 6px 12px rgba(0,0,0,0.08);
+}
+h2{
+    color:#1e3a8a;
+}
+h3{
+    color:#2563eb;
+}
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 16px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+}
+button:hover{
+    background:#1d4ed8;
+}
+.sol{
+    display:none;
+    margin-top:15px;
+    background:#dbeafe;
+    padding:15px;
+    border-left:5px solid #2563eb;
+}
+footer{
+    background:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+ul{
+    line-height:1.8;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Matemáticas 1º Bachillerato</h1>
+<p>Derivadas e Integrales explicadas paso a paso</p>
+</header>
+
+<nav>
+<a href="#derivadas">Derivadas</a>
+<a href="#cadena">Regla Cadena</a>
+<a href="#integrales">Integrales</a>
+</nav>
+
+<section id="derivadas">
+
+<div class="card">
+<h2>1. Derivadas Simples (sin regla de la cadena)</h2>
+
+<h3>📘 Fórmulas básicas</h3>
+<ul>
+<li>d/dx (k) = 0</li>
+<li>d/dx (xⁿ) = n·xⁿ⁻¹</li>
+<li>d/dx (sen x) = cos x</li>
+<li>d/dx (cos x) = -sen x</li>
+<li>d/dx (eˣ) = eˣ</li>
+<li>d/dx (ln x) = 1/x</li>
+</ul>
+
+<h3>✅ 5 Ejemplos</h3>
+
+<p>1. Deriva f(x)=5x</p>
+<button onclick="ver('d1')">Solución</button>
+<div class="sol" id="d1">f'(x)=5</div>
+
+<p>2. Deriva f(x)=3x²</p>
+<button onclick="ver('d2')">Solución</button>
+<div class="sol" id="d2">f'(x)=6x</div>
+
+<p>3. Deriva f(x)=7x⁴</p>
+<button onclick="ver('d3')">Solución</button>
+<div class="sol" id="d3">f'(x)=28x³</div>
+
+<p>4. Deriva f(x)=sen x + x²</p>
+<button onclick="ver('d4')">Solución</button>
+<div class="sol" id="d4">f'(x)=cos x + 2x</div>
+
+<p>5. Deriva f(x)=eˣ + ln x + x⁵</p>
+<button onclick="ver('d5')">Solución</button>
+<div class="sol" id="d5">f'(x)=eˣ + 1/x + 5x⁴</div>
+
+</div>
+</section>
+
+<section id="cadena">
+
+<div class="card">
+<h2>2. Regla de la Cadena</h2>
+
+<h3>📘 Fórmula</h3>
+<p>Si y = f(g(x)) entonces:</p>
+<p><strong>y' = f'(g(x)) · g'(x)</strong></p>
+
+<h3>Ejemplo:</h3>
+<p>Derivar (3x+2)²</p>
+<p>Exterior: u² → 2u</p>
+<p>Interior: u=3x+2 → u'=3</p>
+<p>Resultado: 2(3x+2)·3 = 6(3x+2)</p>
+
+<h3>✅ 5 Ejemplos</h3>
+
+<p>1. Deriva (x+1)²</p>
+<button onclick="ver('c1')">Solución</button>
+<div class="sol" id="c1">2(x+1)</div>
+
+<p>2. Deriva (2x+3)³</p>
+<button onclick="ver('c2')">Solución</button>
+<div class="sol" id="c2">3(2x+3)²·2 = 6(2x+3)²</div>
+
+<p>3. Deriva sen(4x)</p>
+<button onclick="ver('c3')">Solución</button>
+<div class="sol" id="c3">cos(4x)·4 = 4cos(4x)</div>
+
+<p>4. Deriva e^(x²)</p>
+<button onclick="ver('c4')">Solución</button>
+<div class="sol" id="c4">e^(x²)·2x</div>
+
+<p>5. Deriva (5x²+1)^4</p>
+<button onclick="ver('c5')">Solución</button>
+<div class="sol" id="c5">4(5x²+1)³·10x = 40x(5x²+1)³</div>
+
+</div>
+</section>
+
+<section id="integrales">
+
+<div class="card">
+<h2>3. Integrales</h2>
+
+<h3>📘 Fórmulas básicas</h3>
+<ul>
+<li>∫ k dx = kx + C</li>
+<li>∫ xⁿ dx = xⁿ⁺¹ / (n+1) + C</li>
+<li>∫ cos x dx = sen x + C</li>
+<li>∫ sen x dx = -cos x + C</li>
+<li>∫ eˣ dx = eˣ + C</li>
+<li>∫ 1/x dx = ln x + C</li>
+</ul>
+
+<h3>✅ 5 Ejemplos</h3>
+
+<p>1. ∫ 4 dx</p>
+<button onclick="ver('i1')">Solución</button>
+<div class="sol" id="i1">4x + C</div>
+
+<p>2. ∫ x² dx</p>
+<button onclick="ver('i2')">Solución</button>
+<div class="sol" id="i2">x³/3 + C</div>
+
+<p>3. ∫ 5x⁴ dx</p>
+<button onclick="ver('i3')">Solución</button>
+<div class="sol" id="i3">x⁵ + C</div>
+
+<p>4. ∫ (cos x + x³) dx</p>
+<button onclick="ver('i4')">Solución</button>
+<div class="sol" id="i4">sen x + x⁴/4 + C</div>
+
+<p>5. ∫ (eˣ + 1/x + x⁶) dx</p>
+<button onclick="ver('i5')">Solución</button>
+<div class="sol" id="i5">eˣ + ln x + x⁷/7 + C</div>
+
+</div>
+</section>
+
+<footer>
+© 2026 Matemáticas para 1º Bachillerato
+</footer>
+
+<script>
+function ver(id){
+let x=document.getElementById(id);
+if(x.style.display=="block"){
+x.style.display="none";
+}else{
+x.style.display="block";
+}
+}
+</script>
+
+</body>
+</html>
